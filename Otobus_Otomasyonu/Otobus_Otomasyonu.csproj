@@ -1,0 +1,451 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2FED1DF0-2190-4110-B68A-B08FE6EE640E}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Otobus_Otomasyonu</RootNamespace>
+    <AssemblyName>Otobus_Otomasyonu</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BILET_SATIS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BILET_SATIS.Designer.cs">
+      <DependentUpon>BILET_SATIS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMKASA.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMKASA.Designer.cs">
+      <DependentUpon>FRMKASA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FİRMALAR\FIRMAYAODEMEYAP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FİRMALAR\FIRMAYAODEMEYAP.Designer.cs">
+      <DependentUpon>FIRMAYAODEMEYAP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Personel\PERSONELODEME.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Personel\PERSONELODEME.Designer.cs">
+      <DependentUpon>PERSONELODEME.cs</DependentUpon>
+    </Compile>
+    <Compile Include="STOK\FRMSTOKTAK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="STOK\FRMSTOKTAK.Designer.cs">
+      <DependentUpon>FRMSTOKTAK.cs</DependentUpon>
+    </Compile>
+    <Compile Include="STOK\FRMSTOKTANSATIS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="STOK\FRMSTOKTANSATIS.Designer.cs">
+      <DependentUpon>FRMSTOKTANSATIS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TBLADMIN.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLGELIR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLGIDER.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLMUSTERIBORC.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLPERSONELEODEME.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ÇEK-SENET\CekSenet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ÇEK-SENET\CekSenet.Designer.cs">
+      <DependentUpon>CekSenet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ÇEK-SENET\CEKSENETYAZ.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ÇEK-SENET\CEKSENETYAZ.Designer.cs">
+      <DependentUpon>CEKSENETYAZ.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FİRMALAR\FIRMALAR.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FİRMALAR\FIRMALAR.Designer.cs">
+      <DependentUpon>FIRMALAR.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FİRMALAR\Firmalar_ekle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FİRMALAR\Firmalar_ekle.Designer.cs">
+      <DependentUpon>Firmalar_ekle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Gunlukharcamayap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Gunlukharcamayap.Designer.cs">
+      <DependentUpon>Gunlukharcamayap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GUNLUK_HARCAMA.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUNLUK_HARCAMA.Designer.cs">
+      <DependentUpon>GUNLUK_HARCAMA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HATIRLATMA.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HATIRLATMA.Designer.cs">
+      <DependentUpon>HATIRLATMA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="KASA.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="KASA.Designer.cs">
+      <DependentUpon>KASA.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="MUHASEBE.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MUHASEBE.Designer.cs">
+      <DependentUpon>MUHASEBE.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MUSTERI\MUSTERILER.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MUSTERI\MUSTERILER.Designer.cs">
+      <DependentUpon>MUSTERILER.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MUSTERI\MUSTERI_EKLE.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MUSTERI\MUSTERI_EKLE.Designer.cs">
+      <DependentUpon>MUSTERI_EKLE.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MUSTERI\MUSTERI_GUNCELLE.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MUSTERI\MUSTERI_GUNCELLE.Designer.cs">
+      <DependentUpon>MUSTERI_GUNCELLE.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ParaCikisi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ParaCikisi.Designer.cs">
+      <DependentUpon>ParaCikisi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ParaGirisi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ParaGirisi.Designer.cs">
+      <DependentUpon>ParaGirisi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Personel\PERSONEL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Personel\PERSONEL.Designer.cs">
+      <DependentUpon>PERSONEL.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Personel\PersonelGuncelle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Personel\PersonelGuncelle.Designer.cs">
+      <DependentUpon>PersonelGuncelle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Personel\Personel_Ekle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Personel\Personel_Ekle.Designer.cs">
+      <DependentUpon>Personel_Ekle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="STOK\Stokurunal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="STOK\Stokurunal.Designer.cs">
+      <DependentUpon>Stokurunal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="STOK\Stokodemeyap.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="STOK\Stokodemeyap.Designer.cs">
+      <DependentUpon>Stokodemeyap.cs</DependentUpon>
+    </Compile>
+    <Compile Include="STOK\STOK_GIRISI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="STOK\STOK_GIRISI.Designer.cs">
+      <DependentUpon>STOK_GIRISI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLBILETSATIS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLCEKSENETT.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLDEPARTMAN.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLFIRMALAR.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLFIRMAODEMEYAP.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLGIRIS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLGUNLUK.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLHATIRLATMA.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLKASA.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLMUHASEBE.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLMUSTERI.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLPERSBORC.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLPERSONEL.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLSATIS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLSTOKGIRIS.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLSTOKHARAKET.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TBLURUN.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ÇEK-SENET\FrmGiris.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ÇEK-SENET\FrmGiris.Designer.cs">
+      <DependentUpon>FrmGiris.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="BILET_SATIS.resx">
+      <DependentUpon>BILET_SATIS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMKASA.resx">
+      <DependentUpon>FRMKASA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FİRMALAR\FIRMAYAODEMEYAP.resx">
+      <DependentUpon>FIRMAYAODEMEYAP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Personel\PERSONELODEME.resx">
+      <DependentUpon>PERSONELODEME.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="STOK\FRMSTOKTAK.resx">
+      <DependentUpon>FRMSTOKTAK.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="STOK\FRMSTOKTANSATIS.resx">
+      <DependentUpon>FRMSTOKTANSATIS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ÇEK-SENET\CekSenet.resx">
+      <DependentUpon>CekSenet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ÇEK-SENET\CEKSENETYAZ.resx">
+      <DependentUpon>CEKSENETYAZ.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FİRMALAR\FIRMALAR.resx">
+      <DependentUpon>FIRMALAR.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FİRMALAR\Firmalar_ekle.resx">
+      <DependentUpon>Firmalar_ekle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Gunlukharcamayap.resx">
+      <DependentUpon>Gunlukharcamayap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUNLUK_HARCAMA.resx">
+      <DependentUpon>GUNLUK_HARCAMA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HATIRLATMA.resx">
+      <DependentUpon>HATIRLATMA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="KASA.resx">
+      <DependentUpon>KASA.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MUHASEBE.resx">
+      <DependentUpon>MUHASEBE.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MUSTERI\MUSTERILER.resx">
+      <DependentUpon>MUSTERILER.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MUSTERI\MUSTERI_EKLE.resx">
+      <DependentUpon>MUSTERI_EKLE.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MUSTERI\MUSTERI_GUNCELLE.resx">
+      <DependentUpon>MUSTERI_GUNCELLE.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ParaCikisi.resx">
+      <DependentUpon>ParaCikisi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ParaGirisi.resx">
+      <DependentUpon>ParaGirisi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Personel\PERSONEL.resx">
+      <DependentUpon>PERSONEL.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Personel\PersonelGuncelle.resx">
+      <DependentUpon>PersonelGuncelle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Personel\Personel_Ekle.resx">
+      <DependentUpon>Personel_Ekle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="STOK\Stokurunal.resx">
+      <DependentUpon>Stokurunal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="STOK\Stokodemeyap.resx">
+      <DependentUpon>Stokodemeyap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="STOK\STOK_GIRISI.resx">
+      <DependentUpon>STOK_GIRISI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ÇEK-SENET\FrmGiris.resx">
+      <DependentUpon>FrmGiris.cs</DependentUpon>
+    </EmbeddedResource>
+    <EntityDeploy Include="Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ARKAPLAN11.JPG" />
+    <None Include="Resources\pictureBox1.Image.png" />
+    <None Include="Resources\desktop-wallpaper-large-black-halo-website-backgrounds-banner-1920-banner.jpg" />
+    <None Include="Resources\icons8_search_30px.png" />
+    <None Include="Resources\icons8_search_40px.png" />
+    <None Include="Resources\free-photo-black-grunge-abstract-background-pattern-wallpaper_1340-33901.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

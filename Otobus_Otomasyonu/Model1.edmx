@@ -1,0 +1,1435 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Otobus_OtomasyonuModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="TBLADMIN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KULLANICIADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="SIFRE" Type="nvarchar" MaxLength="50" />
+          <Property Name="ADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="SOYADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="TEL" Type="nvarchar" MaxLength="50" />
+          <Property Name="MAİL" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TBLBILETSATIS">
+          <Key>
+            <PropertyRef Name="BILETID" />
+          </Key>
+          <Property Name="BILETID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AD" Type="nvarchar" MaxLength="50" />
+          <Property Name="SOYAD" Type="nvarchar" MaxLength="50" />
+          <Property Name="TEL" Type="nvarchar" MaxLength="50" />
+          <Property Name="NEREDEN" Type="nvarchar" MaxLength="50" />
+          <Property Name="NEREYE" Type="nvarchar" MaxLength="50" />
+          <Property Name="KOLTUKNO" Type="int" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="FIYAT" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CINSIYET" Type="bit" />
+          <Property Name="OTOBUS" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TBLCEKSENETT">
+          <Key>
+            <PropertyRef Name="CEKID" />
+          </Key>
+          <Property Name="CEKID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="TUR" Type="nvarchar" MaxLength="50" />
+          <Property Name="ODEMETARIHI" Type="smalldatetime" />
+          <Property Name="YAZMATARIHI" Type="smalldatetime" />
+          <Property Name="TUTAR" Type="int" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="ISLEM" Type="nvarchar" MaxLength="50" />
+          <Property Name="CEKDURUM" Type="bit" />
+          <Property Name="FIRMAID" Type="int" />
+        </EntityType>
+        <EntityType Name="TBLDEPARTMAN">
+          <Key>
+            <PropertyRef Name="DEPARTMANID" />
+          </Key>
+          <Property Name="DEPARTMANID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DEPARTMAN" Type="nvarchar" MaxLength="50" />
+          <Property Name="AKTIFMI" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLFIRMALAR">
+          <Key>
+            <PropertyRef Name="FIRMAID" />
+          </Key>
+          <Property Name="FIRMAID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIRMAADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="FIRMATEL" Type="nvarchar" MaxLength="50" />
+          <Property Name="FIRMAFAX" Type="nvarchar" MaxLength="50" />
+          <Property Name="FIRMAWEB" Type="nvarchar" MaxLength="50" />
+          <Property Name="FIRMAMAIL" Type="nvarchar" MaxLength="50" />
+          <Property Name="HESAPNO" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="TARIH" Type="smalldatetime" />
+        </EntityType>
+        <EntityType Name="TBLFIRMAODEMEYAP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIRMAADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="TUTAR" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="FIRMAID" Type="int" />
+          <Property Name="ISLEMTARIHI" Type="smalldatetime" />
+        </EntityType>
+        <EntityType Name="TBLGELIR">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="TUTAR" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ALANID" Type="int" />
+        </EntityType>
+        <EntityType Name="TBLGIDER">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="TUTAR" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ALANID" Type="int" />
+        </EntityType>
+        <EntityType Name="TBLGIRIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KULLANICIADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="SIFRE" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TBLGUNLUK">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HARCAMAYAPILANYER" Type="nvarchar" MaxLength="50" />
+          <Property Name="HARCAMATARIHI" Type="smalldatetime" />
+          <Property Name="MIKTAR" Type="int" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="FIYAT" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBLHATIRLATMA">
+          <Key>
+            <PropertyRef Name="HATIRLATMAID" />
+          </Key>
+          <Property Name="HATIRLATMAID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="KAYITTARIHI" Type="smalldatetime" />
+          <Property Name="HATIRLATMATARIHI" Type="smalldatetime" />
+          <Property Name="HATIRLATMAMESAJI" Type="nvarchar" MaxLength="500" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="TURU" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TBLKASA">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HAREKETGORE" Type="nvarchar" MaxLength="50" />
+          <Property Name="YEREGORE" Type="nvarchar" MaxLength="50" />
+          <Property Name="KASADURUMU" Type="nvarchar" MaxLength="50" />
+          <Property Name="NETGIRDI" Type="nvarchar" MaxLength="50" />
+          <Property Name="NETCIKTI" Type="nvarchar" MaxLength="50" />
+          <Property Name="NETDURUM" Type="nvarchar" MaxLength="50" />
+          <Property Name="GIRDI" Type="nvarchar" MaxLength="50" />
+          <Property Name="CIKTI" Type="nvarchar" MaxLength="50" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="GIREBILECEKMIKTAR" Type="nvarchar" MaxLength="50" />
+          <Property Name="EKLENECEKKISIM" Type="nvarchar" MaxLength="50" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="50" />
+          <Property Name="PARAGIRISI" Type="nvarchar" MaxLength="50" />
+          <Property Name="PARACIKISI" Type="nvarchar" MaxLength="50" />
+          <Property Name="ALANKISI" Type="nvarchar" MaxLength="50" />
+          <Property Name="TOTEL" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBLMUHASEBE">
+          <Key>
+            <PropertyRef Name="MUHASEBEID" />
+          </Key>
+          <Property Name="MUHASEBEID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIRMAID" Type="int" />
+          <Property Name="TOPLAMGELIR" Type="int" />
+          <Property Name="TOPLAMGIDER" Type="int" />
+          <Property Name="DURUM" Type="bit" />
+          <Property Name="TARIH" Type="smalldatetime" />
+        </EntityType>
+        <EntityType Name="TBLMUSTERI">
+          <Key>
+            <PropertyRef Name="MUSTID" />
+          </Key>
+          <Property Name="MUSTID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MUSTAD" Type="nvarchar" MaxLength="50" />
+          <Property Name="MUSTSOYAD" Type="nvarchar" MaxLength="50" />
+          <Property Name="MUSTCINSIIYET" Type="nvarchar" MaxLength="50" />
+          <Property Name="BILETALMATARIHI" Type="smalldatetime" />
+          <Property Name="MUSTTELEFON" Type="nvarchar" MaxLength="50" />
+          <Property Name="Nereden" Type="nvarchar" MaxLength="50" />
+          <Property Name="Nereye" Type="nvarchar" MaxLength="50" />
+          <Property Name="MUSTDURUM" Type="bit" />
+        </EntityType>
+        <EntityType Name="TBLMUSTERIBORC">
+          <Key>
+            <PropertyRef Name="BORCID" />
+          </Key>
+          <Property Name="BORCID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TUTAR" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="ISLEMTARIHI" Type="smalldatetime" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="MUSID" Type="int" />
+        </EntityType>
+        <EntityType Name="TBLPERSBORC">
+          <Key>
+            <PropertyRef Name="BORCID" />
+          </Key>
+          <Property Name="BORCID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PERSADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="PERSSOYADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="BORC" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="PERID" Type="int" />
+          <Property Name="ISLEMTARIHI" Type="smalldatetime" />
+        </EntityType>
+        <EntityType Name="TBLPERSONEL">
+          <Key>
+            <PropertyRef Name="PERID" />
+          </Key>
+          <Property Name="PERID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PERAD" Type="nvarchar" MaxLength="50" />
+          <Property Name="PERSOYAD" Type="nvarchar" MaxLength="50" />
+          <Property Name="PERADRES" Type="nvarchar" MaxLength="500" />
+          <Property Name="PERMAAS" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ISEBASLAMATARIHI" Type="smalldatetime" />
+          <Property Name="PERSACIKLAMA" Type="nvarchar" MaxLength="500" />
+          <Property Name="PERCINSIYET" Type="nvarchar" MaxLength="50" />
+          <Property Name="DEPARTMAN" Type="int" />
+          <Property Name="PERTEL" Type="nvarchar" MaxLength="50" />
+          <Property Name="PERDURUM" Type="bit" />
+          <Property Name="FOTO" Type="nvarchar" MaxLength="500" />
+          <Property Name="PERTC" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TBLPERSONELEODEME">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ISLEMTARIHI" Type="smalldatetime" />
+          <Property Name="TUR" Type="nvarchar" MaxLength="50" />
+          <Property Name="ODENEN" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ACIKLAMA" Type="nvarchar" MaxLength="50" />
+          <Property Name="PERID" Type="int" />
+        </EntityType>
+        <EntityType Name="TBLSATIS">
+          <Key>
+            <PropertyRef Name="SATISID" />
+          </Key>
+          <Property Name="SATISID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MUSTERIID" Type="int" />
+          <Property Name="URUNID" Type="int" />
+          <Property Name="ADET" Type="int" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="SATISFIYATI" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="TUTAR" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PERSONEL" Type="int" />
+          <Property Name="TUR" Type="nvarchar" MaxLength="50" />
+          <Property Name="CEK" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SENET" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="KART" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="NAKIT" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBLSTOKGIRIS">
+          <Key>
+            <PropertyRef Name="STOKID" />
+          </Key>
+          <Property Name="STOKID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TARIH" Type="smalldatetime" />
+          <Property Name="BELGENO" Type="nvarchar" MaxLength="50" />
+          <Property Name="ALINANFIRMA" Type="int" />
+          <Property Name="STOKALINANADET" Type="int" />
+          <Property Name="STOKADETFIYATI" Type="int" />
+          <Property Name="TUTAR" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="STOKDURUM" Type="bit" />
+          <Property Name="STOKACIKLAMA" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="TBLSTOKHARAKET">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FırmaID" Type="int" />
+          <Property Name="UrunID" Type="int" />
+          <Property Name="Tarih" Type="smalldatetime" />
+          <Property Name="Aciklama" Type="nvarchar" MaxLength="500" />
+          <Property Name="AlinanMiktar" Type="int" />
+          <Property Name="Tutar" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Personel" Type="int" />
+          <Property Name="TUR" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TBLURUN">
+          <Key>
+            <PropertyRef Name="URUNID" />
+          </Key>
+          <Property Name="URUNID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="URUNADI" Type="nvarchar" MaxLength="50" />
+          <Property Name="SATISFIYATI" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="STOKADET" Type="int" />
+          <Property Name="DURUM" Type="bit" />
+        </EntityType>
+        <Association Name="FK_TBLCEKSENETT_TBLFIRMALAR">
+          <End Role="TBLFIRMALAR" Type="Self.TBLFIRMALAR" Multiplicity="0..1" />
+          <End Role="TBLCEKSENETT" Type="Self.TBLCEKSENETT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLCEKSENETT">
+              <PropertyRef Name="FIRMAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLFIRMAODEMEYAP_TBLFIRMALAR">
+          <End Role="TBLFIRMALAR" Type="Self.TBLFIRMALAR" Multiplicity="0..1" />
+          <End Role="TBLFIRMAODEMEYAP" Type="Self.TBLFIRMAODEMEYAP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLFIRMAODEMEYAP">
+              <PropertyRef Name="FIRMAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLMUHASEBE_TBLFIRMALAR">
+          <End Role="TBLFIRMALAR" Type="Self.TBLFIRMALAR" Multiplicity="0..1" />
+          <End Role="TBLMUHASEBE" Type="Self.TBLMUHASEBE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLMUHASEBE">
+              <PropertyRef Name="FIRMAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLMUSTERIBORC_TBLMUSTERI">
+          <End Role="TBLMUSTERI" Type="Self.TBLMUSTERI" Multiplicity="0..1" />
+          <End Role="TBLMUSTERIBORC" Type="Self.TBLMUSTERIBORC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTID" />
+            </Principal>
+            <Dependent Role="TBLMUSTERIBORC">
+              <PropertyRef Name="MUSID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLPERSBORC_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLPERSBORC" Type="Self.TBLPERSBORC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLPERSBORC">
+              <PropertyRef Name="PERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLPERSONEL_TBLDEPARTMAN">
+          <End Role="TBLDEPARTMAN" Type="Self.TBLDEPARTMAN" Multiplicity="0..1" />
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLDEPARTMAN">
+              <PropertyRef Name="DEPARTMANID" />
+            </Principal>
+            <Dependent Role="TBLPERSONEL">
+              <PropertyRef Name="DEPARTMAN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLPERSONELEODEME_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLPERSONELEODEME" Type="Self.TBLPERSONELEODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLPERSONELEODEME">
+              <PropertyRef Name="PERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLMUSTERI">
+          <End Role="TBLMUSTERI" Type="Self.TBLMUSTERI" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="MUSTERIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="PERSONEL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLURUN">
+          <End Role="TBLURUN" Type="Self.TBLURUN" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLURUN">
+              <PropertyRef Name="URUNID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="URUNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSTOKHARAKET_TBLFIRMALAR">
+          <End Role="TBLFIRMALAR" Type="Self.TBLFIRMALAR" Multiplicity="0..1" />
+          <End Role="TBLSTOKHARAKET" Type="Self.TBLSTOKHARAKET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLSTOKHARAKET">
+              <PropertyRef Name="FırmaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSTOKHARAKET_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLSTOKHARAKET" Type="Self.TBLSTOKHARAKET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLSTOKHARAKET">
+              <PropertyRef Name="Personel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSTOKHARAKET_TBLURUN">
+          <End Role="TBLURUN" Type="Self.TBLURUN" Multiplicity="0..1" />
+          <End Role="TBLSTOKHARAKET" Type="Self.TBLSTOKHARAKET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLURUN">
+              <PropertyRef Name="URUNID" />
+            </Principal>
+            <Dependent Role="TBLSTOKHARAKET">
+              <PropertyRef Name="UrunID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Otobus_OtomasyonuModelStoreContainer">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLADMIN" EntityType="Self.TBLADMIN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLBILETSATIS" EntityType="Self.TBLBILETSATIS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLCEKSENETT" EntityType="Self.TBLCEKSENETT" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLDEPARTMAN" EntityType="Self.TBLDEPARTMAN" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLFIRMALAR" EntityType="Self.TBLFIRMALAR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLFIRMAODEMEYAP" EntityType="Self.TBLFIRMAODEMEYAP" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLGELIR" EntityType="Self.TBLGELIR" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLGIDER" EntityType="Self.TBLGIDER" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLGIRIS" EntityType="Self.TBLGIRIS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLGUNLUK" EntityType="Self.TBLGUNLUK" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLHATIRLATMA" EntityType="Self.TBLHATIRLATMA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLKASA" EntityType="Self.TBLKASA" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLMUHASEBE" EntityType="Self.TBLMUHASEBE" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLMUSTERI" EntityType="Self.TBLMUSTERI" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLMUSTERIBORC" EntityType="Self.TBLMUSTERIBORC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLPERSBORC" EntityType="Self.TBLPERSBORC" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLPERSONEL" EntityType="Self.TBLPERSONEL" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLPERSONELEODEME" EntityType="Self.TBLPERSONELEODEME" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLSATIS" EntityType="Self.TBLSATIS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLSTOKGIRIS" EntityType="Self.TBLSTOKGIRIS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLSTOKHARAKET" EntityType="Self.TBLSTOKHARAKET" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TBLURUN" EntityType="Self.TBLURUN" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_TBLCEKSENETT_TBLFIRMALAR" Association="Self.FK_TBLCEKSENETT_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLCEKSENETT" EntitySet="TBLCEKSENETT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLFIRMAODEMEYAP_TBLFIRMALAR" Association="Self.FK_TBLFIRMAODEMEYAP_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLFIRMAODEMEYAP" EntitySet="TBLFIRMAODEMEYAP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLMUHASEBE_TBLFIRMALAR" Association="Self.FK_TBLMUHASEBE_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLMUHASEBE" EntitySet="TBLMUHASEBE" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLMUSTERIBORC_TBLMUSTERI" Association="Self.FK_TBLMUSTERIBORC_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLMUSTERIBORC" EntitySet="TBLMUSTERIBORC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLPERSBORC_TBLPERSONEL" Association="Self.FK_TBLPERSBORC_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLPERSBORC" EntitySet="TBLPERSBORC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLPERSONEL_TBLDEPARTMAN" Association="Self.FK_TBLPERSONEL_TBLDEPARTMAN">
+            <End Role="TBLDEPARTMAN" EntitySet="TBLDEPARTMAN" />
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLPERSONELEODEME_TBLPERSONEL" Association="Self.FK_TBLPERSONELEODEME_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLPERSONELEODEME" EntitySet="TBLPERSONELEODEME" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLMUSTERI" Association="Self.FK_TBLSATIS_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLPERSONEL" Association="Self.FK_TBLSATIS_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLURUN" Association="Self.FK_TBLSATIS_TBLURUN">
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSTOKHARAKET_TBLFIRMALAR" Association="Self.FK_TBLSTOKHARAKET_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLSTOKHARAKET" EntitySet="TBLSTOKHARAKET" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSTOKHARAKET_TBLPERSONEL" Association="Self.FK_TBLSTOKHARAKET_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLSTOKHARAKET" EntitySet="TBLSTOKHARAKET" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSTOKHARAKET_TBLURUN" Association="Self.FK_TBLSTOKHARAKET_TBLURUN">
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+            <End Role="TBLSTOKHARAKET" EntitySet="TBLSTOKHARAKET" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Otobus_OtomasyonuModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="TBLBILETSATIS">
+          <Key>
+            <PropertyRef Name="BILETID" />
+          </Key>
+          <Property Name="BILETID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SOYAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NEREDEN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NEREYE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="KOLTUKNO" Type="Int32" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="FIYAT" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CINSIYET" Type="Boolean" />
+          <Property Name="OTOBUS" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLCEKSENETT">
+          <Key>
+            <PropertyRef Name="CEKID" />
+          </Key>
+          <Property Name="CEKID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="TUR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ODEMETARIHI" Type="DateTime" Precision="0" />
+          <Property Name="YAZMATARIHI" Type="DateTime" Precision="0" />
+          <Property Name="TUTAR" Type="Int32" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ISLEM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CEKDURUM" Type="Boolean" />
+          <Property Name="FIRMAID" Type="Int32" />
+          <NavigationProperty Name="TBLFIRMALAR" Relationship="Self.FK_TBLCEKSENETT_TBLFIRMALAR" FromRole="TBLCEKSENETT" ToRole="TBLFIRMALAR" />
+        </EntityType>
+        <EntityType Name="TBLDEPARTMAN">
+          <Key>
+            <PropertyRef Name="DEPARTMANID" />
+          </Key>
+          <Property Name="DEPARTMANID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DEPARTMAN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AKTIFMI" Type="Boolean" />
+          <NavigationProperty Name="TBLPERSONEL" Relationship="Self.FK_TBLPERSONEL_TBLDEPARTMAN" FromRole="TBLDEPARTMAN" ToRole="TBLPERSONEL" />
+        </EntityType>
+        <EntityType Name="TBLFIRMALAR">
+          <Key>
+            <PropertyRef Name="FIRMAID" />
+          </Key>
+          <Property Name="FIRMAID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FIRMAADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FIRMATEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FIRMAFAX" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FIRMAWEB" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FIRMAMAIL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HESAPNO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="TBLCEKSENETT" Relationship="Self.FK_TBLCEKSENETT_TBLFIRMALAR" FromRole="TBLFIRMALAR" ToRole="TBLCEKSENETT" />
+          <NavigationProperty Name="TBLFIRMAODEMEYAP" Relationship="Self.FK_TBLFIRMAODEMEYAP_TBLFIRMALAR" FromRole="TBLFIRMALAR" ToRole="TBLFIRMAODEMEYAP" />
+          <NavigationProperty Name="TBLSTOKHARAKET" Relationship="Self.FK_TBLSTOKHARAKET_TBLFIRMALAR" FromRole="TBLFIRMALAR" ToRole="TBLSTOKHARAKET" />
+          <NavigationProperty Name="TBLMUHASEBE" Relationship="Otobus_OtomasyonuModel.FK_TBLMUHASEBE_TBLFIRMALAR" FromRole="TBLFIRMALAR" ToRole="TBLMUHASEBE" />
+        </EntityType>
+        <EntityType Name="TBLFIRMAODEMEYAP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FIRMAADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TUTAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="FIRMAID" Type="Int32" />
+          <NavigationProperty Name="TBLFIRMALAR" Relationship="Self.FK_TBLFIRMAODEMEYAP_TBLFIRMALAR" FromRole="TBLFIRMAODEMEYAP" ToRole="TBLFIRMALAR" />
+          <Property Name="ISLEMTARIHI" Type="DateTime" Precision="0" />
+        </EntityType>
+        <EntityType Name="TBLGIRIS">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KULLANICIADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SIFRE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLGUNLUK">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HARCAMAYAPILANYER" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="HARCAMATARIHI" Type="DateTime" Precision="0" />
+          <Property Name="MIKTAR" Type="Int32" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="FIYAT" Type="Decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBLHATIRLATMA">
+          <Key>
+            <PropertyRef Name="HATIRLATMAID" />
+          </Key>
+          <Property Name="HATIRLATMAID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KAYITTARIHI" Type="DateTime" Precision="0" />
+          <Property Name="HATIRLATMATARIHI" Type="DateTime" Precision="0" />
+          <Property Name="HATIRLATMAMESAJI" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="TURU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLKASA">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HAREKETGORE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="YEREGORE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="KASADURUMU" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NETGIRDI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NETCIKTI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NETDURUM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GIRDI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CIKTI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="GIREBILECEKMIKTAR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EKLENECEKKISIM" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PARAGIRISI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PARACIKISI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ALANKISI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TOTEL" Type="Decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBLMUHASEBE">
+          <Key>
+            <PropertyRef Name="MUHASEBEID" />
+          </Key>
+          <Property Name="MUHASEBEID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TOPLAMGELIR" Type="Int32" />
+          <Property Name="TOPLAMGIDER" Type="Int32" />
+          <Property Name="DURUM" Type="Boolean" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="FIRMAID" Type="Int32" />
+          <NavigationProperty Name="TBLFIRMALAR" Relationship="Otobus_OtomasyonuModel.FK_TBLMUHASEBE_TBLFIRMALAR" FromRole="TBLMUHASEBE" ToRole="TBLFIRMALAR" />
+        </EntityType>
+        <EntityType Name="TBLMUSTERI">
+          <Key>
+            <PropertyRef Name="MUSTID" />
+          </Key>
+          <Property Name="MUSTID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MUSTAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MUSTSOYAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MUSTCINSIIYET" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BILETALMATARIHI" Type="DateTime" Precision="0" />
+          <Property Name="MUSTTELEFON" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Nereden" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Nereye" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MUSTDURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLSATIS" Relationship="Self.FK_TBLSATIS_TBLMUSTERI" FromRole="TBLMUSTERI" ToRole="TBLSATIS" />
+          <NavigationProperty Name="TBLMUSTERIBORC" Relationship="Otobus_OtomasyonuModel.FK_TBLMUSTERIBORC_TBLMUSTERI" FromRole="TBLMUSTERI" ToRole="TBLMUSTERIBORC" />
+        </EntityType>
+        <EntityType Name="TBLPERSBORC">
+          <Key>
+            <PropertyRef Name="BORCID" />
+          </Key>
+          <Property Name="BORCID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PERSADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PERSSOYADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BORC" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PERID" Type="Int32" />
+          <NavigationProperty Name="TBLPERSONEL" Relationship="Self.FK_TBLPERSBORC_TBLPERSONEL" FromRole="TBLPERSBORC" ToRole="TBLPERSONEL" />
+          <Property Name="ISLEMTARIHI" Type="DateTime" Precision="0" />
+        </EntityType>
+        <EntityType Name="TBLPERSONEL">
+          <Key>
+            <PropertyRef Name="PERID" />
+          </Key>
+          <Property Name="PERID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PERAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PERSOYAD" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PERADRES" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PERMAAS" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ISEBASLAMATARIHI" Type="DateTime" Precision="0" />
+          <Property Name="PERSACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PERCINSIYET" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DEPARTMAN" Type="Int32" />
+          <Property Name="PERTEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PERDURUM" Type="Boolean" />
+          <Property Name="FOTO" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PERTC" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBLDEPARTMAN" Relationship="Self.FK_TBLPERSONEL_TBLDEPARTMAN" FromRole="TBLPERSONEL" ToRole="TBLDEPARTMAN" />
+          <NavigationProperty Name="TBLPERSBORC" Relationship="Self.FK_TBLPERSBORC_TBLPERSONEL" FromRole="TBLPERSONEL" ToRole="TBLPERSBORC" />
+          <NavigationProperty Name="TBLSATIS" Relationship="Self.FK_TBLSATIS_TBLPERSONEL" FromRole="TBLPERSONEL" ToRole="TBLSATIS" />
+          <NavigationProperty Name="TBLSTOKHARAKET" Relationship="Self.FK_TBLSTOKHARAKET_TBLPERSONEL" FromRole="TBLPERSONEL" ToRole="TBLSTOKHARAKET" />
+          <NavigationProperty Name="TBLPERSONELEODEME" Relationship="Otobus_OtomasyonuModel.FK_TBLPERSONELEODEME_TBLPERSONEL" FromRole="TBLPERSONEL" ToRole="TBLPERSONELEODEME" />
+        </EntityType>
+        <EntityType Name="TBLSATIS">
+          <Key>
+            <PropertyRef Name="SATISID" />
+          </Key>
+          <Property Name="SATISID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MUSTERIID" Type="Int32" />
+          <Property Name="URUNID" Type="Int32" />
+          <Property Name="ADET" Type="Int32" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="SATISFIYATI" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="TUTAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PERSONEL" Type="Int32" />
+          <Property Name="TUR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBLMUSTERI" Relationship="Self.FK_TBLSATIS_TBLMUSTERI" FromRole="TBLSATIS" ToRole="TBLMUSTERI" />
+          <NavigationProperty Name="TBLPERSONEL" Relationship="Self.FK_TBLSATIS_TBLPERSONEL" FromRole="TBLSATIS" ToRole="TBLPERSONEL" />
+          <NavigationProperty Name="TBLURUN" Relationship="Self.FK_TBLSATIS_TBLURUN" FromRole="TBLSATIS" ToRole="TBLURUN" />
+          <Property Name="CEK" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SENET" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="KART" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="NAKIT" Type="Decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="TBLSTOKGIRIS">
+          <Key>
+            <PropertyRef Name="STOKID" />
+          </Key>
+          <Property Name="STOKID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="BELGENO" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ALINANFIRMA" Type="Int32" />
+          <Property Name="STOKALINANADET" Type="Int32" />
+          <Property Name="STOKADETFIYATI" Type="Int32" />
+          <Property Name="TUTAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="STOKDURUM" Type="Boolean" />
+          <Property Name="STOKACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TBLSTOKHARAKET">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FırmaID" Type="Int32" />
+          <Property Name="UrunID" Type="Int32" />
+          <Property Name="Tarih" Type="DateTime" Precision="0" />
+          <Property Name="Aciklama" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="AlinanMiktar" Type="Int32" />
+          <Property Name="Tutar" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Personel" Type="Int32" />
+          <Property Name="TUR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TBLFIRMALAR" Relationship="Self.FK_TBLSTOKHARAKET_TBLFIRMALAR" FromRole="TBLSTOKHARAKET" ToRole="TBLFIRMALAR" />
+          <NavigationProperty Name="TBLPERSONEL" Relationship="Self.FK_TBLSTOKHARAKET_TBLPERSONEL" FromRole="TBLSTOKHARAKET" ToRole="TBLPERSONEL" />
+          <NavigationProperty Name="TBLURUN" Relationship="Self.FK_TBLSTOKHARAKET_TBLURUN" FromRole="TBLSTOKHARAKET" ToRole="TBLURUN" />
+        </EntityType>
+        <EntityType Name="TBLURUN">
+          <Key>
+            <PropertyRef Name="URUNID" />
+          </Key>
+          <Property Name="URUNID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="URUNADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SATISFIYATI" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="STOKADET" Type="Int32" />
+          <Property Name="DURUM" Type="Boolean" />
+          <NavigationProperty Name="TBLSATIS" Relationship="Self.FK_TBLSATIS_TBLURUN" FromRole="TBLURUN" ToRole="TBLSATIS" />
+          <NavigationProperty Name="TBLSTOKHARAKET" Relationship="Self.FK_TBLSTOKHARAKET_TBLURUN" FromRole="TBLURUN" ToRole="TBLSTOKHARAKET" />
+        </EntityType>
+        <Association Name="FK_TBLCEKSENETT_TBLFIRMALAR">
+          <End Role="TBLFIRMALAR" Type="Self.TBLFIRMALAR" Multiplicity="0..1" />
+          <End Role="TBLCEKSENETT" Type="Self.TBLCEKSENETT" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLCEKSENETT">
+              <PropertyRef Name="FIRMAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLPERSONEL_TBLDEPARTMAN">
+          <End Role="TBLDEPARTMAN" Type="Self.TBLDEPARTMAN" Multiplicity="0..1" />
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLDEPARTMAN">
+              <PropertyRef Name="DEPARTMANID" />
+            </Principal>
+            <Dependent Role="TBLPERSONEL">
+              <PropertyRef Name="DEPARTMAN" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLFIRMAODEMEYAP_TBLFIRMALAR">
+          <End Role="TBLFIRMALAR" Type="Self.TBLFIRMALAR" Multiplicity="0..1" />
+          <End Role="TBLFIRMAODEMEYAP" Type="Self.TBLFIRMAODEMEYAP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLFIRMAODEMEYAP">
+              <PropertyRef Name="FIRMAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSTOKHARAKET_TBLFIRMALAR">
+          <End Role="TBLFIRMALAR" Type="Self.TBLFIRMALAR" Multiplicity="0..1" />
+          <End Role="TBLSTOKHARAKET" Type="Self.TBLSTOKHARAKET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLSTOKHARAKET">
+              <PropertyRef Name="FırmaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLMUSTERI">
+          <End Role="TBLMUSTERI" Type="Self.TBLMUSTERI" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="MUSTERIID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLPERSBORC_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLPERSBORC" Type="Self.TBLPERSBORC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLPERSBORC">
+              <PropertyRef Name="PERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="PERSONEL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSTOKHARAKET_TBLPERSONEL">
+          <End Role="TBLPERSONEL" Type="Self.TBLPERSONEL" Multiplicity="0..1" />
+          <End Role="TBLSTOKHARAKET" Type="Self.TBLSTOKHARAKET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLSTOKHARAKET">
+              <PropertyRef Name="Personel" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSATIS_TBLURUN">
+          <End Role="TBLURUN" Type="Self.TBLURUN" Multiplicity="0..1" />
+          <End Role="TBLSATIS" Type="Self.TBLSATIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLURUN">
+              <PropertyRef Name="URUNID" />
+            </Principal>
+            <Dependent Role="TBLSATIS">
+              <PropertyRef Name="URUNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TBLSTOKHARAKET_TBLURUN">
+          <End Role="TBLURUN" Type="Self.TBLURUN" Multiplicity="0..1" />
+          <End Role="TBLSTOKHARAKET" Type="Self.TBLSTOKHARAKET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLURUN">
+              <PropertyRef Name="URUNID" />
+            </Principal>
+            <Dependent Role="TBLSTOKHARAKET">
+              <PropertyRef Name="UrunID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Otobus_OtomasyonuEntities3" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="TBLBILETSATIS" EntityType="Self.TBLBILETSATIS" />
+          <EntitySet Name="TBLCEKSENETT" EntityType="Self.TBLCEKSENETT" />
+          <EntitySet Name="TBLDEPARTMAN" EntityType="Self.TBLDEPARTMAN" />
+          <EntitySet Name="TBLFIRMALAR" EntityType="Self.TBLFIRMALAR" />
+          <EntitySet Name="TBLFIRMAODEMEYAP" EntityType="Self.TBLFIRMAODEMEYAP" />
+          <EntitySet Name="TBLGIRIS" EntityType="Self.TBLGIRIS" />
+          <EntitySet Name="TBLGUNLUK" EntityType="Self.TBLGUNLUK" />
+          <EntitySet Name="TBLHATIRLATMA" EntityType="Self.TBLHATIRLATMA" />
+          <EntitySet Name="TBLKASA" EntityType="Self.TBLKASA" />
+          <EntitySet Name="TBLMUHASEBE" EntityType="Self.TBLMUHASEBE" />
+          <EntitySet Name="TBLMUSTERI" EntityType="Self.TBLMUSTERI" />
+          <EntitySet Name="TBLPERSBORC" EntityType="Self.TBLPERSBORC" />
+          <EntitySet Name="TBLPERSONEL" EntityType="Self.TBLPERSONEL" />
+          <EntitySet Name="TBLSATIS" EntityType="Self.TBLSATIS" />
+          <EntitySet Name="TBLSTOKGIRIS" EntityType="Self.TBLSTOKGIRIS" />
+          <EntitySet Name="TBLSTOKHARAKET" EntityType="Self.TBLSTOKHARAKET" />
+          <EntitySet Name="TBLURUN" EntityType="Self.TBLURUN" />
+          <AssociationSet Name="FK_TBLCEKSENETT_TBLFIRMALAR" Association="Self.FK_TBLCEKSENETT_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLCEKSENETT" EntitySet="TBLCEKSENETT" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLPERSONEL_TBLDEPARTMAN" Association="Self.FK_TBLPERSONEL_TBLDEPARTMAN">
+            <End Role="TBLDEPARTMAN" EntitySet="TBLDEPARTMAN" />
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLFIRMAODEMEYAP_TBLFIRMALAR" Association="Self.FK_TBLFIRMAODEMEYAP_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLFIRMAODEMEYAP" EntitySet="TBLFIRMAODEMEYAP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSTOKHARAKET_TBLFIRMALAR" Association="Self.FK_TBLSTOKHARAKET_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLSTOKHARAKET" EntitySet="TBLSTOKHARAKET" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLMUSTERI" Association="Self.FK_TBLSATIS_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLPERSBORC_TBLPERSONEL" Association="Self.FK_TBLPERSBORC_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLPERSBORC" EntitySet="TBLPERSBORC" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLPERSONEL" Association="Self.FK_TBLSATIS_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSTOKHARAKET_TBLPERSONEL" Association="Self.FK_TBLSTOKHARAKET_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLSTOKHARAKET" EntitySet="TBLSTOKHARAKET" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSATIS_TBLURUN" Association="Self.FK_TBLSATIS_TBLURUN">
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+            <End Role="TBLSATIS" EntitySet="TBLSATIS" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLSTOKHARAKET_TBLURUN" Association="Self.FK_TBLSTOKHARAKET_TBLURUN">
+            <End Role="TBLURUN" EntitySet="TBLURUN" />
+            <End Role="TBLSTOKHARAKET" EntitySet="TBLSTOKHARAKET" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TBLMUHASEBE_TBLFIRMALAR" Association="Otobus_OtomasyonuModel.FK_TBLMUHASEBE_TBLFIRMALAR">
+            <End Role="TBLFIRMALAR" EntitySet="TBLFIRMALAR" />
+            <End Role="TBLMUHASEBE" EntitySet="TBLMUHASEBE" />
+          </AssociationSet>
+          <EntitySet Name="TBLPERSONELEODEME" EntityType="Otobus_OtomasyonuModel.TBLPERSONELEODEME" />
+          <AssociationSet Name="FK_TBLPERSONELEODEME_TBLPERSONEL" Association="Otobus_OtomasyonuModel.FK_TBLPERSONELEODEME_TBLPERSONEL">
+            <End Role="TBLPERSONEL" EntitySet="TBLPERSONEL" />
+            <End Role="TBLPERSONELEODEME" EntitySet="TBLPERSONELEODEME" />
+          </AssociationSet>
+          <EntitySet Name="TBLGELIR" EntityType="Otobus_OtomasyonuModel.TBLGELIR" />
+          <EntitySet Name="TBLGIDER" EntityType="Otobus_OtomasyonuModel.TBLGIDER" />
+          <EntitySet Name="TBLMUSTERIBORC" EntityType="Otobus_OtomasyonuModel.TBLMUSTERIBORC" />
+          <AssociationSet Name="FK_TBLMUSTERIBORC_TBLMUSTERI" Association="Otobus_OtomasyonuModel.FK_TBLMUSTERIBORC_TBLMUSTERI">
+            <End Role="TBLMUSTERI" EntitySet="TBLMUSTERI" />
+            <End Role="TBLMUSTERIBORC" EntitySet="TBLMUSTERIBORC" />
+          </AssociationSet>
+          <EntitySet Name="TBLADMIN" EntityType="Otobus_OtomasyonuModel.TBLADMIN" />
+        </EntityContainer>
+        <Association Name="FK_TBLMUHASEBE_TBLFIRMALAR">
+          <End Type="Otobus_OtomasyonuModel.TBLFIRMALAR" Role="TBLFIRMALAR" Multiplicity="0..1" />
+          <End Type="Otobus_OtomasyonuModel.TBLMUHASEBE" Role="TBLMUHASEBE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLFIRMALAR">
+              <PropertyRef Name="FIRMAID" />
+            </Principal>
+            <Dependent Role="TBLMUHASEBE">
+              <PropertyRef Name="FIRMAID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBLPERSONELEODEME">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ISLEMTARIHI" Type="DateTime" Precision="0" />
+          <Property Name="TUR" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ODENEN" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PERID" Type="Int32" />
+          <NavigationProperty Name="TBLPERSONEL" Relationship="Otobus_OtomasyonuModel.FK_TBLPERSONELEODEME_TBLPERSONEL" FromRole="TBLPERSONELEODEME" ToRole="TBLPERSONEL" />
+        </EntityType>
+        <Association Name="FK_TBLPERSONELEODEME_TBLPERSONEL">
+          <End Type="Otobus_OtomasyonuModel.TBLPERSONEL" Role="TBLPERSONEL" Multiplicity="0..1" />
+          <End Type="Otobus_OtomasyonuModel.TBLPERSONELEODEME" Role="TBLPERSONELEODEME" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLPERSONEL">
+              <PropertyRef Name="PERID" />
+            </Principal>
+            <Dependent Role="TBLPERSONELEODEME">
+              <PropertyRef Name="PERID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBLGELIR">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TUTAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ALANID" Type="Int32" />
+        </EntityType>
+        <EntityType Name="TBLGIDER">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TARIH" Type="DateTime" Precision="0" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="TUTAR" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ALANID" Type="Int32" />
+        </EntityType>
+        <EntityType Name="TBLMUSTERIBORC">
+          <Key>
+            <PropertyRef Name="BORCID" />
+          </Key>
+          <Property Name="BORCID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TUTAR" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="ISLEMTARIHI" Type="DateTime" Precision="0" />
+          <Property Name="ACIKLAMA" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="MUSID" Type="Int32" />
+          <NavigationProperty Name="TBLMUSTERI" Relationship="Otobus_OtomasyonuModel.FK_TBLMUSTERIBORC_TBLMUSTERI" FromRole="TBLMUSTERIBORC" ToRole="TBLMUSTERI" />
+        </EntityType>
+        <Association Name="FK_TBLMUSTERIBORC_TBLMUSTERI">
+          <End Type="Otobus_OtomasyonuModel.TBLMUSTERI" Role="TBLMUSTERI" Multiplicity="0..1" />
+          <End Type="Otobus_OtomasyonuModel.TBLMUSTERIBORC" Role="TBLMUSTERIBORC" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TBLMUSTERI">
+              <PropertyRef Name="MUSTID" />
+            </Principal>
+            <Dependent Role="TBLMUSTERIBORC">
+              <PropertyRef Name="MUSID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TBLADMIN">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="KULLANICIADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SIFRE" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SOYADI" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TEL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MAİL" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Otobus_OtomasyonuModelStoreContainer" CdmEntityContainer="Otobus_OtomasyonuEntities3">
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLBILETSATIS">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLBILETSATIS">
+              <MappingFragment StoreEntitySet="TBLBILETSATIS">
+                <ScalarProperty Name="BILETID" ColumnName="BILETID" />
+                <ScalarProperty Name="AD" ColumnName="AD" />
+                <ScalarProperty Name="SOYAD" ColumnName="SOYAD" />
+                <ScalarProperty Name="TEL" ColumnName="TEL" />
+                <ScalarProperty Name="NEREDEN" ColumnName="NEREDEN" />
+                <ScalarProperty Name="NEREYE" ColumnName="NEREYE" />
+                <ScalarProperty Name="KOLTUKNO" ColumnName="KOLTUKNO" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="FIYAT" ColumnName="FIYAT" />
+                <ScalarProperty Name="CINSIYET" ColumnName="CINSIYET" />
+                <ScalarProperty Name="OTOBUS" ColumnName="OTOBUS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLCEKSENETT">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLCEKSENETT">
+              <MappingFragment StoreEntitySet="TBLCEKSENETT">
+                <ScalarProperty Name="CEKID" ColumnName="CEKID" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TUR" ColumnName="TUR" />
+                <ScalarProperty Name="ODEMETARIHI" ColumnName="ODEMETARIHI" />
+                <ScalarProperty Name="YAZMATARIHI" ColumnName="YAZMATARIHI" />
+                <ScalarProperty Name="TUTAR" ColumnName="TUTAR" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="ISLEM" ColumnName="ISLEM" />
+                <ScalarProperty Name="CEKDURUM" ColumnName="CEKDURUM" />
+                <ScalarProperty Name="FIRMAID" ColumnName="FIRMAID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLDEPARTMAN">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLDEPARTMAN">
+              <MappingFragment StoreEntitySet="TBLDEPARTMAN">
+                <ScalarProperty Name="DEPARTMANID" ColumnName="DEPARTMANID" />
+                <ScalarProperty Name="DEPARTMAN" ColumnName="DEPARTMAN" />
+                <ScalarProperty Name="AKTIFMI" ColumnName="AKTIFMI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLFIRMALAR">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLFIRMALAR">
+              <MappingFragment StoreEntitySet="TBLFIRMALAR">
+                <ScalarProperty Name="FIRMAID" ColumnName="FIRMAID" />
+                <ScalarProperty Name="FIRMAADI" ColumnName="FIRMAADI" />
+                <ScalarProperty Name="FIRMATEL" ColumnName="FIRMATEL" />
+                <ScalarProperty Name="FIRMAFAX" ColumnName="FIRMAFAX" />
+                <ScalarProperty Name="FIRMAWEB" ColumnName="FIRMAWEB" />
+                <ScalarProperty Name="FIRMAMAIL" ColumnName="FIRMAMAIL" />
+                <ScalarProperty Name="HESAPNO" ColumnName="HESAPNO" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLFIRMAODEMEYAP">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLFIRMAODEMEYAP">
+              <MappingFragment StoreEntitySet="TBLFIRMAODEMEYAP">
+                <ScalarProperty Name="ISLEMTARIHI" ColumnName="ISLEMTARIHI" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="FIRMAADI" ColumnName="FIRMAADI" />
+                <ScalarProperty Name="TUTAR" ColumnName="TUTAR" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="FIRMAID" ColumnName="FIRMAID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLGIRIS">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLGIRIS">
+              <MappingFragment StoreEntitySet="TBLGIRIS">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="KULLANICIADI" ColumnName="KULLANICIADI" />
+                <ScalarProperty Name="SIFRE" ColumnName="SIFRE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLGUNLUK">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLGUNLUK">
+              <MappingFragment StoreEntitySet="TBLGUNLUK">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="HARCAMAYAPILANYER" ColumnName="HARCAMAYAPILANYER" />
+                <ScalarProperty Name="HARCAMATARIHI" ColumnName="HARCAMATARIHI" />
+                <ScalarProperty Name="MIKTAR" ColumnName="MIKTAR" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="FIYAT" ColumnName="FIYAT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLHATIRLATMA">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLHATIRLATMA">
+              <MappingFragment StoreEntitySet="TBLHATIRLATMA">
+                <ScalarProperty Name="HATIRLATMAID" ColumnName="HATIRLATMAID" />
+                <ScalarProperty Name="KAYITTARIHI" ColumnName="KAYITTARIHI" />
+                <ScalarProperty Name="HATIRLATMATARIHI" ColumnName="HATIRLATMATARIHI" />
+                <ScalarProperty Name="HATIRLATMAMESAJI" ColumnName="HATIRLATMAMESAJI" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TURU" ColumnName="TURU" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLKASA">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLKASA">
+              <MappingFragment StoreEntitySet="TBLKASA">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="HAREKETGORE" ColumnName="HAREKETGORE" />
+                <ScalarProperty Name="YEREGORE" ColumnName="YEREGORE" />
+                <ScalarProperty Name="KASADURUMU" ColumnName="KASADURUMU" />
+                <ScalarProperty Name="NETGIRDI" ColumnName="NETGIRDI" />
+                <ScalarProperty Name="NETCIKTI" ColumnName="NETCIKTI" />
+                <ScalarProperty Name="NETDURUM" ColumnName="NETDURUM" />
+                <ScalarProperty Name="GIRDI" ColumnName="GIRDI" />
+                <ScalarProperty Name="CIKTI" ColumnName="CIKTI" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="GIREBILECEKMIKTAR" ColumnName="GIREBILECEKMIKTAR" />
+                <ScalarProperty Name="EKLENECEKKISIM" ColumnName="EKLENECEKKISIM" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="PARAGIRISI" ColumnName="PARAGIRISI" />
+                <ScalarProperty Name="PARACIKISI" ColumnName="PARACIKISI" />
+                <ScalarProperty Name="ALANKISI" ColumnName="ALANKISI" />
+                <ScalarProperty Name="TOTEL" ColumnName="TOTEL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLMUHASEBE">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLMUHASEBE">
+              <MappingFragment StoreEntitySet="TBLMUHASEBE">
+                <ScalarProperty Name="FIRMAID" ColumnName="FIRMAID" />
+                <ScalarProperty Name="MUHASEBEID" ColumnName="MUHASEBEID" />
+                <ScalarProperty Name="TOPLAMGELIR" ColumnName="TOPLAMGELIR" />
+                <ScalarProperty Name="TOPLAMGIDER" ColumnName="TOPLAMGIDER" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLMUSTERI">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLMUSTERI">
+              <MappingFragment StoreEntitySet="TBLMUSTERI">
+                <ScalarProperty Name="MUSTID" ColumnName="MUSTID" />
+                <ScalarProperty Name="MUSTAD" ColumnName="MUSTAD" />
+                <ScalarProperty Name="MUSTSOYAD" ColumnName="MUSTSOYAD" />
+                <ScalarProperty Name="MUSTCINSIIYET" ColumnName="MUSTCINSIIYET" />
+                <ScalarProperty Name="BILETALMATARIHI" ColumnName="BILETALMATARIHI" />
+                <ScalarProperty Name="MUSTTELEFON" ColumnName="MUSTTELEFON" />
+                <ScalarProperty Name="Nereden" ColumnName="Nereden" />
+                <ScalarProperty Name="Nereye" ColumnName="Nereye" />
+                <ScalarProperty Name="MUSTDURUM" ColumnName="MUSTDURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLPERSBORC">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLPERSBORC">
+              <MappingFragment StoreEntitySet="TBLPERSBORC">
+                <ScalarProperty Name="ISLEMTARIHI" ColumnName="ISLEMTARIHI" />
+                <ScalarProperty Name="BORCID" ColumnName="BORCID" />
+                <ScalarProperty Name="PERSADI" ColumnName="PERSADI" />
+                <ScalarProperty Name="PERSSOYADI" ColumnName="PERSSOYADI" />
+                <ScalarProperty Name="BORC" ColumnName="BORC" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="PERID" ColumnName="PERID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLPERSONEL">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLPERSONEL">
+              <MappingFragment StoreEntitySet="TBLPERSONEL">
+                <ScalarProperty Name="PERID" ColumnName="PERID" />
+                <ScalarProperty Name="PERAD" ColumnName="PERAD" />
+                <ScalarProperty Name="PERSOYAD" ColumnName="PERSOYAD" />
+                <ScalarProperty Name="PERADRES" ColumnName="PERADRES" />
+                <ScalarProperty Name="PERMAAS" ColumnName="PERMAAS" />
+                <ScalarProperty Name="ISEBASLAMATARIHI" ColumnName="ISEBASLAMATARIHI" />
+                <ScalarProperty Name="PERSACIKLAMA" ColumnName="PERSACIKLAMA" />
+                <ScalarProperty Name="PERCINSIYET" ColumnName="PERCINSIYET" />
+                <ScalarProperty Name="DEPARTMAN" ColumnName="DEPARTMAN" />
+                <ScalarProperty Name="PERTEL" ColumnName="PERTEL" />
+                <ScalarProperty Name="PERDURUM" ColumnName="PERDURUM" />
+                <ScalarProperty Name="FOTO" ColumnName="FOTO" />
+                <ScalarProperty Name="PERTC" ColumnName="PERTC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLSATIS">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLSATIS">
+              <MappingFragment StoreEntitySet="TBLSATIS">
+                <ScalarProperty Name="NAKIT" ColumnName="NAKIT" />
+                <ScalarProperty Name="KART" ColumnName="KART" />
+                <ScalarProperty Name="SENET" ColumnName="SENET" />
+                <ScalarProperty Name="CEK" ColumnName="CEK" />
+                <ScalarProperty Name="SATISID" ColumnName="SATISID" />
+                <ScalarProperty Name="MUSTERIID" ColumnName="MUSTERIID" />
+                <ScalarProperty Name="URUNID" ColumnName="URUNID" />
+                <ScalarProperty Name="ADET" ColumnName="ADET" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="SATISFIYATI" ColumnName="SATISFIYATI" />
+                <ScalarProperty Name="TUTAR" ColumnName="TUTAR" />
+                <ScalarProperty Name="PERSONEL" ColumnName="PERSONEL" />
+                <ScalarProperty Name="TUR" ColumnName="TUR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLSTOKGIRIS">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLSTOKGIRIS">
+              <MappingFragment StoreEntitySet="TBLSTOKGIRIS">
+                <ScalarProperty Name="STOKID" ColumnName="STOKID" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="BELGENO" ColumnName="BELGENO" />
+                <ScalarProperty Name="ALINANFIRMA" ColumnName="ALINANFIRMA" />
+                <ScalarProperty Name="STOKALINANADET" ColumnName="STOKALINANADET" />
+                <ScalarProperty Name="STOKADETFIYATI" ColumnName="STOKADETFIYATI" />
+                <ScalarProperty Name="TUTAR" ColumnName="TUTAR" />
+                <ScalarProperty Name="STOKDURUM" ColumnName="STOKDURUM" />
+                <ScalarProperty Name="STOKACIKLAMA" ColumnName="STOKACIKLAMA" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLSTOKHARAKET">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLSTOKHARAKET">
+              <MappingFragment StoreEntitySet="TBLSTOKHARAKET">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="FırmaID" ColumnName="FırmaID" />
+                <ScalarProperty Name="UrunID" ColumnName="UrunID" />
+                <ScalarProperty Name="Tarih" ColumnName="Tarih" />
+                <ScalarProperty Name="Aciklama" ColumnName="Aciklama" />
+                <ScalarProperty Name="AlinanMiktar" ColumnName="AlinanMiktar" />
+                <ScalarProperty Name="Tutar" ColumnName="Tutar" />
+                <ScalarProperty Name="Personel" ColumnName="Personel" />
+                <ScalarProperty Name="TUR" ColumnName="TUR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLURUN">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLURUN">
+              <MappingFragment StoreEntitySet="TBLURUN">
+                <ScalarProperty Name="URUNID" ColumnName="URUNID" />
+                <ScalarProperty Name="URUNADI" ColumnName="URUNADI" />
+                <ScalarProperty Name="SATISFIYATI" ColumnName="SATISFIYATI" />
+                <ScalarProperty Name="STOKADET" ColumnName="STOKADET" />
+                <ScalarProperty Name="DURUM" ColumnName="DURUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLPERSONELEODEME">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLPERSONELEODEME">
+              <MappingFragment StoreEntitySet="TBLPERSONELEODEME">
+                <ScalarProperty Name="PERID" ColumnName="PERID" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="ODENEN" ColumnName="ODENEN" />
+                <ScalarProperty Name="TUR" ColumnName="TUR" />
+                <ScalarProperty Name="ISLEMTARIHI" ColumnName="ISLEMTARIHI" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLGELIR">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLGELIR">
+              <MappingFragment StoreEntitySet="TBLGELIR">
+                <ScalarProperty Name="ALANID" ColumnName="ALANID" />
+                <ScalarProperty Name="TUTAR" ColumnName="TUTAR" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLGIDER">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLGIDER">
+              <MappingFragment StoreEntitySet="TBLGIDER">
+                <ScalarProperty Name="ALANID" ColumnName="ALANID" />
+                <ScalarProperty Name="TUTAR" ColumnName="TUTAR" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="TARIH" ColumnName="TARIH" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLMUSTERIBORC">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLMUSTERIBORC">
+              <MappingFragment StoreEntitySet="TBLMUSTERIBORC">
+                <ScalarProperty Name="MUSID" ColumnName="MUSID" />
+                <ScalarProperty Name="ACIKLAMA" ColumnName="ACIKLAMA" />
+                <ScalarProperty Name="ISLEMTARIHI" ColumnName="ISLEMTARIHI" />
+                <ScalarProperty Name="TUTAR" ColumnName="TUTAR" />
+                <ScalarProperty Name="BORCID" ColumnName="BORCID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TBLADMIN">
+            <EntityTypeMapping TypeName="Otobus_OtomasyonuModel.TBLADMIN">
+              <MappingFragment StoreEntitySet="TBLADMIN">
+                <ScalarProperty Name="MAİL" ColumnName="MAİL" />
+                <ScalarProperty Name="TEL" ColumnName="TEL" />
+                <ScalarProperty Name="SOYADI" ColumnName="SOYADI" />
+                <ScalarProperty Name="ADI" ColumnName="ADI" />
+                <ScalarProperty Name="SIFRE" ColumnName="SIFRE" />
+                <ScalarProperty Name="KULLANICIADI" ColumnName="KULLANICIADI" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

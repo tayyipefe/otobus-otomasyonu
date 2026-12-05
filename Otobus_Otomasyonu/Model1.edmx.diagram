@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a6756874f48d48e4ae89ce0b9e81e162" Name="Diagram1">
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLBILETSATIS" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLCEKSENETT" Width="1.5" PointX="5.25" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLDEPARTMAN" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLFIRMALAR" Width="1.5" PointX="3" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLFIRMAODEMEYAP" Width="1.5" PointX="5.25" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLGIRIS" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLGUNLUK" Width="1.5" PointX="8.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLHATIRLATMA" Width="1.5" PointX="10.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLKASA" Width="1.5" PointX="10.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLMUHASEBE" Width="1.5" PointX="12.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLMUSTERI" Width="1.5" PointX="6" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLPERSBORC" Width="1.5" PointX="5.25" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLPERSONEL" Width="1.5" PointX="3" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLSATIS" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLSTOKGIRIS" Width="1.5" PointX="12.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLSTOKHARAKET" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLURUN" Width="1.5" PointX="3" PointY="14.125" IsExpanded="true" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLCEKSENETT_TBLFIRMALAR" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLPERSONEL_TBLDEPARTMAN" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLFIRMAODEMEYAP_TBLFIRMALAR" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLSTOKHARAKET_TBLFIRMALAR" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLSATIS_TBLMUSTERI" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLPERSBORC_TBLPERSONEL" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLSATIS_TBLPERSONEL" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLSTOKHARAKET_TBLPERSONEL" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLSATIS_TBLURUN" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLSTOKHARAKET_TBLURUN" ManuallyRouted="false" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLMUHASEBE_TBLFIRMALAR" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLPERSONELEODEME" Width="2.5" PointX="5.25" PointY="21.5" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLPERSONELEODEME_TBLPERSONEL" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLGELIR" Width="1.5" PointX="11.375" PointY="12.75" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLGIDER" Width="1.5" PointX="7.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLMUSTERIBORC" Width="1.5" PointX="8.25" PointY="16.625" />
+        <AssociationConnector Association="Otobus_OtomasyonuModel.FK_TBLMUSTERIBORC_TBLMUSTERI" />
+        <EntityTypeShape EntityType="Otobus_OtomasyonuModel.TBLADMIN" Width="1.5" PointX="13.375" PointY="8.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
